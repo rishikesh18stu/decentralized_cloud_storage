@@ -1,0 +1,140 @@
+/* ── FileUpload Card ─────────────────────────────────── */
+.upload-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 16px;
+  padding: 32px;
+  backdrop-filter: blur(16px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.upload-card:hover {
+  border-color: rgba(56,189,248,0.25);
+  box-shadow: 0 0 30px rgba(56,189,248,0.06);
+}
+
+.card-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+.card-label-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+/* Drop zone */
+.drop-zone {
+  border: 2px dashed rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 40px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.drop-zone:hover, .drop-zone.has-file {
+  border-color: rgba(56,189,248,0.5);
+  background: rgba(56,189,248,0.04);
+}
+.drop-zone.has-file { border-style: solid; }
+
+.drop-icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+  display: block;
+  transition: transform 0.3s;
+}
+.drop-zone:hover .drop-icon { transform: translateY(-4px) scale(1.05); }
+
+.drop-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 6px;
+}
+.drop-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+.file-name-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  background: rgba(56,189,248,0.12);
+  border: 1px solid rgba(56,189,248,0.3);
+  border-radius: 50px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  color: #38bdf8;
+  font-weight: 500;
+  max-width: 100%;
+  word-break: break-all;
+}
+
+input[type="file"] { display: none; }
+
+/* Upload button */
+.btn-upload {
+  margin-top: 20px;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: opacity 0.25s, transform 0.15s, box-shadow 0.25s;
+}
+.btn-upload::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.btn-upload:hover:not(:disabled)::before { opacity: 1; }
+.btn-upload:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(56,189,248,0.35);
+}
+.btn-upload:active:not(:disabled) { transform: translateY(0); }
+.btn-upload:disabled {
+  background: rgba(255,255,255,0.07);
+  color: #475569;
+  cursor: not-allowed;
+}
+
+/* Progress bar inside button */
+.btn-upload.uploading {
+  background: rgba(56,189,248,0.2);
+  color: #38bdf8;
+  border: 1px solid rgba(56,189,248,0.3);
+}
+.upload-spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(56,189,248,0.3);
+  border-top-color: #38bdf8;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
